@@ -1,0 +1,10 @@
+[package]
+name = "temperature_conv"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[[bin]]
+name = "temperature_conv"
+path = "src/lib.rs"
