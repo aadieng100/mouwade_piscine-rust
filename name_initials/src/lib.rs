@@ -1,5 +1,5 @@
 pub fn initials(names: Vec<&str>) -> Vec<String> {
-    let mut name_initial = Vec::new();
+    let mut name_initial : Vec<String> = vec![];
     for name in names {
         let mut s = String::new();
         let nbr_name: Vec<_> = name.match_indices(" ").collect();
