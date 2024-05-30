@@ -11,17 +11,17 @@ pub fn tic_tac_toe(table: Vec<Vec<&str>>) -> String {
 pub fn diagonals(player: &str, table: &Vec<Vec<&str>>) -> bool {
     let mut result: bool = false;
     let mut player_check_diag1: Vec<bool> = Vec::new();
-    let mut player_check_diag2:Vec<bool> = Vec::new();
+    let mut player_check_diag2: Vec<bool> = Vec::new();
 
-    for i in 0..table.len(){
-        if table[i][table.len()-i-1]==player{
+    for i in 0..table.len() {
+        if table[i][table.len() - i - 1] == player {
             player_check_diag1.push(true);
         }
-        if table[i][i]==player{
+        if table[i][i] == player {
             player_check_diag2.push(true)
         }
-        if player_check_diag1.len() ==3 || player_check_diag2.len()==3{
-            result=true;
+        if player_check_diag1.len() == 3 || player_check_diag2.len() == 3 {
+            result = true;
             break;
         }
     }
@@ -42,7 +42,7 @@ pub fn horizontal(player: &str, table: &Vec<Vec<&str>>) -> bool {
             break;
         }
         player_check.clear();
-}
+    }
     result
 }
 
@@ -71,10 +71,10 @@ mod tests {
     #[test]
     fn it_works() {
         let dig = vec![
-                vec!["O", "O", "X"],
-                vec!["O", "X", "O"],
-                vec!["X", "#", "X4"]
-            ];
+            vec!["O", "O", "X"],
+            vec!["O", "X", "O"],
+            vec!["X", "#", "X4"],
+        ];
         let result = tic_tac_toe(dig);
         assert_eq!(result, "PlayerX won");
     }
