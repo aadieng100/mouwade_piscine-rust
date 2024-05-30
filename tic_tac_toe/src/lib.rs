@@ -28,24 +28,32 @@ pub fn diagonals(player: &str, table: &Vec<Vec<&str>>) -> bool {
     result
 }
 
-pub fn horizontal(player: &str, table: &Vec<Vec<&str>>) -> bool {
-    let mut player_check: Vec<bool> = Vec::new();
-    let mut result: bool = false;
-    for i in 0..table.len() {
-        for j in 0..table[i].len() {
-            if table[i][j].contains(&player.to_string()) {
-                player_check.push(true);
-            }
-        }
-        if player_check.len() == 3 {
-            result = true;
-            break;
-        }
-        player_check.clear();
-    }
-    result
-}
+// pub fn horizontal(player: &str, table: &Vec<Vec<&str>>) -> bool {
+//     let mut player_check: Vec<bool> = Vec::new();
+//     let mut result: bool = false;
+//     for i in 0..table.len() {
+//         for j in 0..table[i].len() {
+//             if table[i][j].contains(&player.to_string()) {
+//                 player_check.push(true);
+//             }
+//         }
+//         if player_check.len() == 3 {
+//             result = true;
+//             break;
+//         }
+//         player_check.clear();
+//     }
+//     result
+// }
 
+pub fn horizontal(player: &str, table: &Vec<Vec<&str>>) -> bool {
+    for row in table.iter() {
+        if row.iter().all(|&cell| cell == player) {
+            return true;
+        }
+    }
+    false
+}
 pub fn vertical(player: &str, table: &Vec<Vec<&str>>) -> bool {
     let mut player_check: Vec<bool> = Vec::new();
     let mut result: bool = false;
