@@ -42,7 +42,7 @@ pub fn horizontal(player: &str, table: &Vec<Vec<&str>>) -> bool {
             break;
         }
         player_check.clear();
-    }
+}
     result
 }
 
