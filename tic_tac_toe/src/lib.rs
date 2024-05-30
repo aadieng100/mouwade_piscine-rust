@@ -1,3 +1,13 @@
+// pub fn tic_tac_toe(table: Vec<Vec<&str>>) -> String {
+//     if horizontal("O", &table) || vertical("O", &table) || diagonals("O", &table) {
+//         return "player O won".to_string();
+//     }
+//     if horizontal("X", &table) || vertical("X", &table) || diagonals("X", &table) {
+//         return "player X won".to_string();
+//     }
+//     "tie".to_string()
+// }
+
 pub fn tic_tac_toe(table: Vec<Vec<&str>>) -> String {
     if horizontal("O", &table) || vertical("O", &table) || diagonals("O", &table) {
         return "player O won".to_string();
@@ -5,7 +15,7 @@ pub fn tic_tac_toe(table: Vec<Vec<&str>>) -> String {
     if horizontal("X", &table) || vertical("X", &table) || diagonals("X", &table) {
         return "player X won".to_string();
     }
-    "tie".to_string()
+    return "tie".to_string();
 }
 
 pub fn diagonals(player: &str, table: &Vec<Vec<&str>>) -> bool {
