@@ -1,9 +1,9 @@
 pub fn tic_tac_toe(table: Vec<Vec<&str>>) -> String {
     if horizontal("O", &table) || vertical("O", &table) || diagonals("O", &table) {
-        return "PlayerO won".to_string();
+        return "player O won".to_string();
     }
     if horizontal("X", &table) || vertical("X", &table) || diagonals("X", &table) {
-        return "PlayerX won".to_string();
+        return "player X won".to_string();
     }
     "tie".to_string()
 }
