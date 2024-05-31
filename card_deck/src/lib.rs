@@ -1,3 +1,4 @@
+extern crate rand;
 use rand::Rng;
 
 #[derive(Debug)]
@@ -39,7 +40,7 @@ impl Suit {
 
 impl Rank {
     pub fn random() -> Rank {
-        let value: u8 = rand::thread_rng().gen_range(1, 15);
+        let value: u8 = rand::thread_rng().gen_range(1, 14);
         match value {
             1 => Rank::Ace,
             2..=10 => Rank::Number(value),
