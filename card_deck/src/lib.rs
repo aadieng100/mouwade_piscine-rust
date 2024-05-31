@@ -1,5 +1,3 @@
-use core::panic;
-
 use rand::Rng;
 
 #[derive(Debug)]
@@ -25,8 +23,7 @@ impl Suit {
             1 => Suit::Heart,
             2 => Suit::Diamond,
             3 => Suit::Club,
-            4 => Suit::Spade,
-            _ => panic!("Suit not exist"),
+            _ => Suit::Spade,
         }
     }
 
@@ -35,8 +32,7 @@ impl Suit {
             1 => Suit::Heart,
             2 => Suit::Diamond,
             3 => Suit::Spade,
-            4 => Suit::Club,
-            _ => panic!("Problem translate Suit"),
+            _ => Suit::Club,
         }
     }
 }
@@ -49,8 +45,7 @@ impl Rank {
             2 => Rank::Jack,
             3 => Rank::King,
             4 => Rank::Queen,
-            5..=14 => Rank::Number(value),
-            _ => panic!("Rank not exist"),
+            _ => Rank::Number(value),
         }
     }
 
@@ -60,8 +55,7 @@ impl Rank {
             2..=10 => Rank::Number(value),
             11 => Rank::Jack,
             12 => Rank::Queen,
-            13 => Rank::King,
-            _ => panic!("Problem translate Rank "),
+            _ => Rank::King,
         }
     }
 }
