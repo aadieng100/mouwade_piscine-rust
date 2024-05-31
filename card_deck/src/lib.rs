@@ -42,10 +42,10 @@ impl Rank {
         let value: u8 = rand::thread_rng().gen_range(1, 15);
         match value {
             1 => Rank::Ace,
-            2 => Rank::Jack,
-            3 => Rank::King,
-            4 => Rank::Queen,
-            _ => Rank::Number(value),
+            2..=10 => Rank::Number(value),
+            11 => Rank::Jack,
+            12 => Rank::Queen,
+            _ => Rank::King,
         }
     }
 
