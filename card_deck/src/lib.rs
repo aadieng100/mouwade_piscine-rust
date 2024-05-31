@@ -1,7 +1,8 @@
-extern crate rand;
+use core::panic;
+
 use rand::Rng;
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum Suit {
     Heart,
     Diamond,
@@ -20,43 +21,52 @@ pub enum Rank {
 
 impl Suit {
     pub fn random() -> Suit {
+        use Suit::*;
         match rand::thread_rng().gen_range(1, 5) {
-            1 => Suit::Heart,
-            2 => Suit::Diamond,
-            3 => Suit::Club,
-            _ => Suit::Spade,
+            1 => Heart,
+            2 => Diamond,
+            3 => Club,
+            4 => Spade,
+            _ => panic!("Suit not exist"),
         }
     }
 
     pub fn translate(value: u8) -> Suit {
+        use Suit::*;
+
         match value {
-            1 => Suit::Heart,
-            2 => Suit::Diamond,
-            3 => Suit::Spade,
-            _ => Suit::Club,
+            1 => Heart,
+            2 => Diamond,
+            3 => Spade,
+            4 => Club,
+            _ => panic!("Value Suit not exist")
         }
     }
 }
 
 impl Rank {
     pub fn random() -> Rank {
+        use Rank::*;
         let value: u8 = rand::thread_rng().gen_range(1, 14);
         match value {
-            1 => Rank::Ace,
-            2..=10 => Rank::Number(value),
-            11 => Rank::Jack,
-            12 => Rank::Queen,
-            _ => Rank::King,
+            1 => Ace,
+            2 => Jack,
+            3 => King,
+            4 => Queen,
+            5..=13 => Number(value),
+            _ => panic!("Rank not exist"),
         }
     }
 
     pub fn translate(value: u8) -> Rank {
+        use Rank::*;
         match value {
-            1 => Rank::Ace,
-            2..=10 => Rank::Number(value),
-            11 => Rank::Jack,
-            12 => Rank::Queen,
-            _ => Rank::King,
+            1 => Ace,
+            2..=10 => Number(value),
+            11 => Jack,
+            12 => Queen,
+            13 => King,
+            _ => panic!("Problem translate Rank "),
         }
     }
 }
