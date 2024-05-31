@@ -65,3 +65,16 @@ impl Rank {
         }
     }
 }
+
+#[derive(Debug)]
+pub struct Card {
+    pub suit: Suit,
+    pub rank: Rank,
+}
+
+pub fn winner_card(card: &Card) -> bool {
+    match (&card.suit, &card.rank) {
+        (Suit::Spade, Rank::Ace) => true,
+        _ => false,
+    }
+}
