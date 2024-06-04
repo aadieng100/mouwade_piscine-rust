@@ -5,7 +5,7 @@ fn main() {
         first_layer : Some(Two {
             second_layer: Some(Three {
                 third_layer: Some(Four {
-                    fourth_layer: Some(0110)
+                    fourth_layer: Some(0b110)
                 })
             })
         })
@@ -19,7 +19,7 @@ fn main() {
             })
         })
     };
-    // output: 1000
+    // output: 6
     println!("{:?}", match a.get_fourth_layer() {
         Some(e) => e,
         None => 0
