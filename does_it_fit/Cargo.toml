@@ -1,7 +1,6 @@
 [package]
-name = "middle_day"
+name = "does_it_fit"
 version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-chrono = "0.4"
