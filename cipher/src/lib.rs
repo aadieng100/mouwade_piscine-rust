@@ -23,9 +23,9 @@ pub fn cipher(original: &str, ciphered: &str) -> Option<Result<bool, CipherError
 
     if expected == ciphered {
         Some(Ok(true))
-    } else if original.is_empty(){
+    } else if original.is_empty() || ciphered.is_empty() {
         None
-    }else {
+    } else {
         Some(Err(CipherError::new(false, expected)))
     }
 }
