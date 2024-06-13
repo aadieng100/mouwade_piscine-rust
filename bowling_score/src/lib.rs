@@ -25,11 +25,20 @@ impl BowlingGame {
         if self.current_frame > 10 && self.extra_rolls == 0 {
             return Err(Error::GameComplete);
         }
+        
+        if self.game_complete {
+            return Err(Error::GameComplete);
+        }
 
         if self.current_frame > 10 && self.extra_rolls > 0 {
             self.extra_rolls -= 1;
             self.rolls.push(pins);
             return Ok(());
+        }
+
+        if self.current_roll >= 21 || (self.current_roll >= 20 && !self.is_extra_roll_allowed()) {
+            self.game_complete = true;
+            return Err(Error::GameComplete);
         }
 
         if pins > 10 {
