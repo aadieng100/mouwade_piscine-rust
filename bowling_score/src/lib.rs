@@ -39,7 +39,7 @@ impl BowlingGame {
         let mut score = 0;
         let mut frame_index = 0;
 
-        for frame in 0..10 {
+        for _frame in 0..10 {
             if self.is_strike(frame_index) {
                 if frame_index + 2 >= self.rolls.len() {
                     return None;
