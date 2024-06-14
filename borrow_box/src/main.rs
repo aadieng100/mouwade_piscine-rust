@@ -12,14 +12,14 @@ fn main() {
     println!("{:?}", game.read_winner());
     // output : ("Same score! tied", 2)
 
-    // game.update_score(String::from("Joao"));
+    game.update_score(String::from("Joao"));
     // this one will not count because it already 5 games played, the nb_games
-    // game.update_score(String::from("Susana"));
+    game.update_score(String::from("Susana"));
 
-    // println!("{:?}", game.read_winner());
+    println!("{:?}", game.read_winner());
     // output : ("Joao", 3)
 
-    // println!("{:?}", game.delete());
+    println!("{:?}", game.delete());
     // output : "game deleted: id -> 0"
 
     // game.read_winner();
