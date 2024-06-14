@@ -26,17 +26,16 @@ impl GameSession {
         let mut count_p1:u16=*score_p1 ;
         let (user_p2,score_p2)=&self.p2;
         let mut count_p2:u16=*score_p2 ;
-        if count_p1+count_p2==self.nb_games{
-            return;
+        if count_p1+count_p2<self.nb_games && count_p1<=self.nb_games/2 && count_p2<=self.nb_games/2{
+            if *user_p1 == user_name {
+                count_p1+=1;
+                self.p1=(user_p1.to_string(),count_p1);
+            }else if *user_p2 ==user_name {
+                count_p2+=1;
+                self.p2=(user_p2.to_string(),count_p2);
+            }
         }
-        if *user_p1 == user_name {
-            count_p1+=1;
-            self.p1=(user_p1.to_string(),count_p1);
-        };
-        if *user_p2 ==user_name {
-            count_p2+=1;
-            self.p2=(user_p2.to_string(),count_p2);
-        }
+        
     }
     pub fn delete(self) -> String {
         format!("game deleted: id -> {}", self.id)
