@@ -26,7 +26,7 @@ impl GameSession {
         let mut count_p1:u16=*score_p1 ;
         let (user_p2,score_p2)=&self.p2;
         let mut count_p2:u16=*score_p2 ;
-        if count_p1+count_p2==5{
+        if count_p1+count_p2==self.nb_games{
             return;
         }
         if *user_p1 == user_name {
@@ -37,7 +37,6 @@ impl GameSession {
             count_p2+=1;
             self.p2=(user_p2.to_string(),count_p2);
         }
-        println!("{:?}",self)
     }
     pub fn delete(self) -> String {
         format!("game deleted: id -> {}", self.id)

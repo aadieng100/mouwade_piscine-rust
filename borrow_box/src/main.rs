@@ -1,7 +1,7 @@
 use borrow_box::*;
 
 fn main() {
-    let mut game = GameSession::new(0, String::from("Joao"), String::from("Susana"), 5);
+    let mut game = GameSession::new(0, String::from("Joao"), String::from("Susana"), 1);
     println!("{:?}", game);
     // output : ("Same score! tied", 0)
 
