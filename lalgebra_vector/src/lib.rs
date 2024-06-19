@@ -1,5 +1,15 @@
-pub trait Scalar: std::ops::Add<Output=Self> + std::ops::Mul<Output=Self> + Clone + PartialEq + std::fmt::Debug {}
-impl<ScalarType> Scalar for ScalarType where ScalarType: std::ops::Add<Output=Self> + std::ops::Mul<Output=Self> + Clone + PartialEq + std::fmt::Debug {}
+pub trait Scalar:
+    std::ops::Add<Output = Self> + std::ops::Mul<Output = Self> + Clone + PartialEq + std::fmt::Debug
+{
+}
+impl<ScalarType> Scalar for ScalarType where
+    ScalarType: std::ops::Add<Output = Self>
+        + std::ops::Mul<Output = Self>
+        + Clone
+        + PartialEq
+        + std::fmt::Debug
+{
+}
 
 pub struct Vector<T: Scalar>(pub Vec<T>);
 
@@ -14,7 +24,11 @@ impl<T: Scalar> Add for Vector<T> {
         }
 
         Some(Vector(
-            self.0.iter().zip(other.0.iter()).map(|(a, b)| a.clone() + b.clone()).collect()
+            self.0
+                .iter()
+                .zip(other.0.iter())
+                .map(|(a, b)| a.clone() + b.clone())
+                .collect(),
         ))
     }
 }
@@ -30,11 +44,15 @@ impl<T: Scalar> Vector<T> {
         }
 
         Some(
-            self.0.iter().skip(1).zip(other.0.iter().skip(1))
-                .fold(self.0[0].clone() * other.0[0].clone(), |acc, (a, b)| acc + a.clone() * b.clone())
+            self.0
+                .iter()
+                .skip(1)
+                .zip(other.0.iter().skip(1))
+                .fold(self.0[0].clone() * other.0[0].clone(), |acc, (a, b)| {
+                    acc + a.clone() * b.clone()
+                }),
         )
     }
-
 }
 
 impl<T: Scalar> std::fmt::Debug for Vector<T> {
